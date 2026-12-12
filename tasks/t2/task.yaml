@@ -1,0 +1,21 @@
+id: t2
+title: BRL amounts with thousands separators and the R$ prefix
+# Everything about the target lives here: the runner only reads these fields.
+repo: https://github.com/erikacarvalh0/ec-finance
+base_commit: 2b7a9829329695553427b886e501491d8e290591
+setup:
+  - npm ci --ignore-scripts
+  - npx prisma generate
+scope:
+  - src/lib/money.ts
+  - src/lib/money.test.ts
+grading_files:
+  - src/lib/money.acceptance.test.ts
+  - src/lib/money.test.ts   # overwrites the agent's version
+acceptance_tests:
+  - src/lib/money.acceptance.test.ts
+regression_command: npx vitest run src/lib src/modules --reporter=json
+expected:
+  acceptance_total: 33
+  regression_total: 583
+timeout_minutes: 15

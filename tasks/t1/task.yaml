@@ -1,0 +1,20 @@
+id: t1
+title: Goal projection with monthly return
+# Everything about the target lives here: the runner only reads these fields.
+repo: https://github.com/erikacarvalh0/ec-finance
+base_commit: 2b7a9829329695553427b886e501491d8e290591
+setup:
+  - npm ci --ignore-scripts
+  - npx prisma generate
+scope:
+  - src/modules/goals/projection.ts
+  - src/modules/goals/projection.test.ts
+grading_files:
+  - src/modules/goals/projection-return.acceptance.test.ts
+acceptance_tests:
+  - src/modules/goals/projection-return.acceptance.test.ts
+regression_command: npx vitest run src/lib src/modules --reporter=json
+expected:
+  acceptance_total: 11
+  regression_total: 584
+timeout_minutes: 15
